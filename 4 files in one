@@ -1,0 +1,148 @@
+-- app.jsx
+
+import React from "react";
+import CCSayHelloComp from "./CCSayHelloComp";
+
+function App() {
+  return (
+    <div style={{ padding: "20px" }}>
+      <CCSayHelloComp />
+    </div>
+  );
+}
+
+export default App;
+
+
+
+
+
+-- CCSayHelloComp.jsx
+
+import React, { Component } from "react";
+import FCInputs from "./FCInputs";
+import FCShowDetails from "./FCShowDetails";
+
+class CCSayHelloComp extends Component {
+  constructor(props) {
+    super(props);
+
+    this.state = {
+      name: "",
+      address: "",
+      age: "",
+      color: "",
+      show: false
+    };
+  }
+
+  onInputChanged = (field, value) => {
+    this.setState({ [field]: value });
+  };
+
+  onSayHello = () => {
+    this.setState({ show: true });
+  };
+
+  render() {
+    return (
+      <div style={{ display: "flex", gap: "40px" }}>
+        {/* Inputs */}
+        <FCInputs
+          name={this.state.name}
+          address={this.state.address}
+          age={this.state.age}
+          color={this.state.color}
+          onChange={this.onInputChanged}
+          onClick={this.onSayHello}
+        />
+
+        {/* Details */}
+        {this.state.show && (
+          <FCShowDetails
+            name={this.state.name}
+            address={this.state.address}
+            age={this.state.age}
+            color={this.state.color}
+          />
+        )}
+      </div>
+    );
+  }
+}
+
+export default CCSayHelloComp;
+
+
+-- FCInputs.jsx
+
+
+import React from "react";
+
+export default function FCInputs(props) {
+  return (
+    <div style={{ border: "1px solid lightblue", padding: "20px", width: "250px" }}>
+      <h3>Inputs</h3>
+
+      <label>name:</label>
+      <input
+        type="text"
+        value={props.name}
+        onChange={e => props.onChange("name", e.target.value)}
+      />
+      <br /><br />
+
+      <label>Address:</label>
+      <input
+        type="text"
+        value={props.address}
+        onChange={e => props.onChange("address", e.target.value)}
+      />
+      <br /><br />
+
+      <label>Age:</label>
+      <input
+        type="number"
+        value={props.age}
+        onChange={e => props.onChange("age", e.target.value)}
+      />
+      <br /><br />
+
+      <label>color:</label>
+      <select
+        value={props.color}
+        onChange={e => props.onChange("color", e.target.value)}
+      >
+        <option value="">-- choose color --</option>
+        <option value="red">red</option>
+        <option value="blue">blue</option>
+        <option value="black">black</option>
+        <option value="white">white</option>
+      </select>
+
+      <br /><br />
+      <button onClick={props.onClick}>Say Hello</button>
+    </div>
+  );
+}
+
+
+
+-- FCShowDetails.jsx
+
+import React from "react";
+
+export default function FCShowDetails(props) {
+  return (
+    <div style={{ border: "1px solid lightgreen", padding: "20px", width: "350px" }}>
+      <h3>Show Details</h3>
+      <p>
+        Hello {props.name}, you live in {props.address} and<br />
+        you are {props.age} years old )<br />
+        and you like the {props.color} color!
+      </p>
+    </div>
+  );
+}
+
+
